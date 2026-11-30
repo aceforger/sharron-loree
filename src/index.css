@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700&display=swap');
+
+@theme {
+  --color-paper: #ffffff;
+  --color-ink: #111111;
+  --color-ink-soft: #333333;
+  --color-muted: #6b6b6b;
+  --color-line: #e5e5e5;
+  --color-offwhite: #f7f7f5;
+
+  --font-display: 'Baloo 2', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    background: var(--color-paper);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    line-height: 1.15;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+
+  ::selection { background: var(--color-ink); color: var(--color-paper); }
+  :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+
+  [id] { scroll-margin-top: 70px; }
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes fadeRise {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+  0%   { opacity: 0; transform: scale(.85) translateY(8px); }
+  60%  { opacity: 1; transform: scale(1.03) translateY(0); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes floaty {
+  0%, 100% { transform: rotate(2deg) translateY(0); }
+  50%      { transform: rotate(-1deg) translateY(-8px); }
+}
+
+@keyframes drawLine {
+  from { stroke-dashoffset: 240; }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* Reveal-on-scroll base state */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger children */
+.reveal.is-visible > * {
+  animation: fadeRise .7s ease both;
+}
+.reveal.is-visible > *:nth-child(1) { animation-delay: .05s; }
+.reveal.is-visible > *:nth-child(2) { animation-delay: .15s; }
+.reveal.is-visible > *:nth-child(3) { animation-delay: .25s; }
+.reveal.is-visible > *:nth-child(4) { animation-delay: .35s; }
+
+/* Hero cover float */
+.floaty { animation: floaty 6s ease-in-out infinite; }
+
+/* Title word pop */
+.title-word {
+  display: inline-block;
+  opacity: 0;
+  animation: popIn .6s ease forwards;
+}
+
+/* Squiggle underline */
+.squiggle path {
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+}
+.reveal.is-visible .squiggle path {
+  animation: drawLine 1.2s ease .3s forwards;
+}
+
+/* Button press */
+.press { transition: transform .15s ease; }
+.press:hover { transform: scale(1.04); }
+.press:active { transform: scale(.97); }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal.is-visible > *, .floaty, .title-word, .squiggle path {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+}
